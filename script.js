@@ -1428,28 +1428,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (overviewItem) activateTab('overview', overviewItem);
                 }
 
-                // Cập nhật trạng thái pills trong Wh-questions cho CB219 (mở đến câu hỏi When: WHAT, WHO, WHEN)
+                // Mở khóa toàn bộ pills trong Wh-questions cho CB219 (tất cả dạng câu hỏi: WHAT, WHO, WHEN, WHERE, WHY, HOW)
                 const whPills = document.querySelectorAll('.w-pill');
                 whPills.forEach(pill => {
-                    const text = pill.textContent.trim().toUpperCase();
-                    if (!text.startsWith('WHAT') && !text.startsWith('WHO') && !text.startsWith('WHEN')) {
-                        pill.classList.add('locked-pill');
-                        pill.style.opacity = '0.5';
-                        pill.style.cursor = 'not-allowed';
-                        if (!pill.querySelector('.pill-lock')) {
-                            const lockI = document.createElement('i');
-                            lockI.className = 'fa-solid fa-lock pill-lock';
-                            lockI.style.fontSize = '0.75rem';
-                            lockI.style.marginLeft = '4px';
-                            pill.appendChild(lockI);
-                        }
-                    } else {
-                        pill.classList.remove('locked-pill');
-                        pill.style.opacity = '1';
-                        pill.style.cursor = 'pointer';
-                        const lockI = pill.querySelector('.pill-lock');
-                        if (lockI) lockI.remove();
-                    }
+                    pill.classList.remove('locked-pill');
+                    pill.style.opacity = '1';
+                    pill.style.cursor = 'pointer';
+                    const lockI = pill.querySelector('.pill-lock');
+                    if (lockI) lockI.remove();
                 });
 
                 renderYnSlide();
@@ -1697,7 +1683,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (state.studentClass === 'CB219') {
             const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
             if (!allowed.includes(target)) {
-                alert('🔒 Mục này chưa được mở cho lớp CB219.\nHiện tại lớp CB219 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "When"), Bảng Lợi Ích và Bảng Hoạt Động.');
+                alert('🔒 Mục này chưa được mở cho lớp CB219.\nHiện tại lớp CB219 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (tất cả dạng câu hỏi), Bảng Lợi Ích và Bảng Hoạt Động.');
                 return;
             }
         }
@@ -1769,7 +1755,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (state.studentClass === 'CB219') {
             const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
             if (!allowed.includes(target)) {
-                alert('🔒 Mục này chưa được mở cho lớp CB219.\nHiện tại lớp CB219 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "When"), Bảng Lợi Ích và Bảng Hoạt Động.');
+                alert('🔒 Mục này chưa được mở cho lớp CB219.\nHiện tại lớp CB219 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (tất cả dạng câu hỏi), Bảng Lợi Ích và Bảng Hoạt Động.');
                 return;
             }
         }
@@ -5596,11 +5582,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const whShowcase = document.getElementById('wh-showcase');
 
     window.filterWh = (cat) => {
-        const cb219AllowedWh = ['what', 'who', 'when'];
-        if (state.studentClass === 'CB219' && !cb219AllowedWh.includes(cat)) {
-            alert('🔒 Nhóm câu hỏi này chưa được mở cho lớp CB219.\nHiện tại lớp CB219 được học đến câu hỏi "When" (bao gồm WHAT, WHO và WHEN).');
-            return;
-        }
         if (state.studentClass === 'CB220' && cat !== 'what') {
             alert('🔒 Nhóm câu hỏi này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được học đến câu hỏi "3. What do you often do when [tình huống – mệnh đề]?".');
             return;
@@ -5615,21 +5596,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof stopAllActive25sTimers === 'function') stopAllActive25sTimers();
         if (!whShowcase) return;
         let list = whBank[cat] || [];
-        const isCB219 = (state.studentClass === 'CB219');
         const isCB220 = (state.studentClass === 'CB220');
         let cbNoticeHtml = '';
-        if (isCB219) {
-            cbNoticeHtml = `
-                <div style="margin-bottom: 1.25rem; background: rgba(59, 130, 246, 0.08); border: 1.5px dashed #3b82f6; border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
-                    <div style="display: flex; align-items: center; gap: 0.5rem; color: #1d4ed8; font-weight: 700; font-size: 0.95rem;">
-                        <i class="fa-solid fa-circle-info"></i> Lớp CB219: Đã mở nhóm câu hỏi WHAT (6 mẫu), WHO (2 mẫu) và WHEN (1 mẫu)
-                    </div>
-                    <div style="font-size: 0.85rem; color: #64748b; font-weight: 500;">
-                        Các dạng WHERE, WHY, HOW sẽ được mở theo tiến độ bài học
-                    </div>
-                </div>
-            `;
-        } else if (isCB220 && cat === 'what') {
+        if (isCB220 && cat === 'what') {
             list = list.slice(0, 3);
             cbNoticeHtml = `
                 <div style="margin-bottom: 1.25rem; background: rgba(59, 130, 246, 0.08); border: 1.5px dashed #3b82f6; border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
@@ -5776,7 +5745,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         if (state.studentClass === 'CB219' && type !== 'yn' && type !== 'choice' && type !== 'wh') {
-            alert('🔒 Phần luyện tập này chưa được mở cho lớp CB219.\nHiện tại lớp CB219 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "When"), Bảng Lợi Ích và Bảng Hoạt Động.');
+            alert('🔒 Phần luyện tập này chưa được mở cho lớp CB219.\nHiện tại lớp CB219 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (tất cả dạng câu hỏi), Bảng Lợi Ích và Bảng Hoạt Động.');
             return;
         }
 
@@ -5786,9 +5755,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (type === 'wh') {
             const safeWhBank = typeof whBank !== 'undefined' ? whBank : {};
             let whList = [];
-            if (state.studentClass === 'CB219') {
-                whList = [...(safeWhBank['what'] || []), ...(safeWhBank['who'] || []), ...(safeWhBank['when'] || [])];
-            } else if (state.studentClass === 'CB220') {
+            if (state.studentClass === 'CB220') {
                 whList = safeWhBank['what'] ? safeWhBank['what'].slice(0, 3) : [];
             } else {
                 const whValues = Object.values(safeWhBank);
