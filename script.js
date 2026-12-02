@@ -1373,8 +1373,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 startBtn.innerHTML = 'BẮT ĐẦU HỌC NGAY';
             }
 
-            // Mở khóa toàn bộ tab nếu không phải CB219 và không phải CB220 (dành cho Giáo viên và các lớp toàn quyền)
-            if (state.studentClass !== 'CB219' && state.studentClass !== 'CB220') {
+            // Mở khóa toàn bộ tab nếu không phải CB220 (dành cho Giáo viên và các lớp toàn quyền, bao gồm CB219)
+            if (state.studentClass !== 'CB220') {
                 navItems.forEach(item => {
                     item.classList.remove('locked');
                     item.style.opacity = '';
@@ -1385,7 +1385,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (lockTag) lockTag.remove();
                 });
                 const whPills = document.querySelectorAll('.w-pill');
-                whPills.forEach(pill => pill.style.display = '');
+                whPills.forEach(pill => {
+                    pill.style.display = '';
+                    pill.classList.remove('locked-pill');
+                    pill.style.opacity = '1';
+                    pill.style.cursor = 'pointer';
+                    const lockI = pill.querySelector('.pill-lock');
+                    if (lockI) lockI.remove();
+                });
             }
 
             // Apply access control restrictions
@@ -1397,49 +1404,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         pill.style.display = 'none';
                     }
                 });
-            }
-
-            if (state.studentClass === 'CB219') {
-                const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
-                navItems.forEach(item => {
-                    const target = item.getAttribute('data-target');
-                    if (!allowed.includes(target)) {
-                        item.classList.add('locked');
-                        const link = item.querySelector('a');
-                        if (link && !link.querySelector('.lock-tag')) {
-                            const lockTag = document.createElement('span');
-                            lockTag.className = 'lock-tag';
-                            lockTag.innerHTML = '<i class="fa-solid fa-lock"></i>';
-                            lockTag.title = 'Chưa mở cho lớp CB219';
-                            link.appendChild(lockTag);
-                        }
-                    } else {
-                        item.classList.remove('locked');
-                        const lockTag = item.querySelector('.lock-tag');
-                        if (lockTag) lockTag.remove();
-                    }
-                });
-
-                // Ensure active tab is allowed
-                const currentActive = document.querySelector('.nav-item.active');
-                const currentTarget = currentActive ? currentActive.getAttribute('data-target') : 'overview';
-                if (!allowed.includes(currentTarget)) {
-                    const overviewItem = document.querySelector('.nav-item[data-target="overview"]');
-                    if (overviewItem) activateTab('overview', overviewItem);
-                }
-
-                // Mở khóa toàn bộ pills trong Wh-questions cho CB219 (tất cả dạng câu hỏi: WHAT, WHO, WHEN, WHERE, WHY, HOW)
-                const whPills = document.querySelectorAll('.w-pill');
-                whPills.forEach(pill => {
-                    pill.classList.remove('locked-pill');
-                    pill.style.opacity = '1';
-                    pill.style.cursor = 'pointer';
-                    const lockI = pill.querySelector('.pill-lock');
-                    if (lockI) lockI.remove();
-                });
-
-                renderYnSlide();
-                if (typeof window.filterWh === 'function') window.filterWh('what');
             }
 
             if (state.studentClass === 'CB220') {
@@ -1588,7 +1552,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 state.studentName = nameVal;
             }
             state.studentClass = formattedClass;
-            state.accessLevel = (formattedClass === 'CB219') ? 'CB219' : (formattedClass === 'CB220' ? 'CB220' : (partialClasses.includes(formattedClass) ? 'PARTIAL' : 'FULL'));
+            state.accessLevel = (formattedClass === 'CB220') ? 'CB220' : (partialClasses.includes(formattedClass) ? 'PARTIAL' : 'FULL');
         } else {
             loginError.textContent = 'Mã lớp không hợp lệ. Vui lòng nhập lại!';
             loginError.style.display = 'block';
@@ -1680,13 +1644,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
         }
-        if (state.studentClass === 'CB219') {
-            const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
-            if (!allowed.includes(target)) {
-                alert('🔒 Mục này chưa được mở cho lớp CB219.\nHiện tại lớp CB219 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (tất cả dạng câu hỏi), Bảng Lợi Ích và Bảng Hoạt Động.');
-                return;
-            }
-        }
 
         navItems.forEach(i => i.classList.remove('active'));
         item.classList.add('active');
@@ -1749,13 +1706,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
             if (!allowed.includes(target)) {
                 alert('🔒 Mục này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "3. What do you often do when [tình huống]?"), Bảng Lợi Ích và Bảng Hoạt Động.');
-                return;
-            }
-        }
-        if (state.studentClass === 'CB219') {
-            const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
-            if (!allowed.includes(target)) {
-                alert('🔒 Mục này chưa được mở cho lớp CB219.\nHiện tại lớp CB219 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (tất cả dạng câu hỏi), Bảng Lợi Ích và Bảng Hoạt Động.');
                 return;
             }
         }
@@ -5742,10 +5692,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.spinWheel = (type) => {
         if (state.studentClass === 'CB220' && type !== 'yn' && type !== 'choice' && type !== 'wh') {
             alert('🔒 Phần luyện tập này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "3. What do you often do when [tình huống]?"), Bảng Lợi Ích và Bảng Hoạt Động.');
-            return;
-        }
-        if (state.studentClass === 'CB219' && type !== 'yn' && type !== 'choice' && type !== 'wh') {
-            alert('🔒 Phần luyện tập này chưa được mở cho lớp CB219.\nHiện tại lớp CB219 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (tất cả dạng câu hỏi), Bảng Lợi Ích và Bảng Hoạt Động.');
             return;
         }
 
