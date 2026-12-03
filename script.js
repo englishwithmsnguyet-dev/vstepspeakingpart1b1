@@ -1508,7 +1508,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const validClasses = ['2026', 'CB211', 'CB213', 'ONB103', 'B212', 'CB219', 'CB210', 'CB220'];
-        const partialClasses = ['CB213'];
+        const partialClasses = [];
         const formattedClass = classVal.toUpperCase().replace(/\s+/g, '');
         const normClass = normalizeStr(classVal);
         const normName = normalizeStr(nameVal);
