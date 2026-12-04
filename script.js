@@ -4324,48 +4324,48 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             "title": "6. What are the benefits of [noun/Ving]?",
-            "formula": "<div style='margin-bottom: 8px;'><strong>- Cách 1:</strong> → One benefit of <strong>[noun/Ving]</strong> is that it helps us <strong>[lợi ích 1]</strong>. It’s also a good way to <strong>[lợi ích 2]</strong> and <strong>[lợi ích 3]</strong>.</div><div><strong>- Cách 2:</strong> → There are many benefits of <strong>[noun/Ving]</strong>. First, it helps us <strong>[lợi ích 1]</strong>. Second, it allows us to <strong>[lợi ích 2]</strong>.</div>",
+            "formula": "<div style='margin-bottom: 8px;'><strong>- Cách 1:</strong> → <strong>[chủ đề]</strong> have/has many benefits. It helps me <strong>[lợi ích 1]</strong> and <strong>[lợi ích 2]</strong>. It’s also a good way to <strong>[lợi ích 3]</strong>.</div><div><strong>- Cách 2:</strong> → There are many benefits of <strong>[noun/Ving]</strong>. First, it helps us <strong>[lợi ích 1]</strong>. Second, it allows us to <strong>[lợi ích 2]</strong>.</div>",
             "note": "LƯU Ý: Nếu không kịp thời gian thì chỉ cần nói 2 lợi ích.",
             "examples": [
                 {
                     "q": "What are the benefits of <span class='sub-hl'>exercise</span>?",
-                    "a": "→ Exercise helps us stay healthy and reduce stress. Besides, it is also good for our physical fitness.",
-                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Exercise</strong> helps us <strong>stay healthy</strong> and <strong>reduce stress</strong>. Besides, it is also good for our <strong>physical fitness</strong>.</div>"
+                    "a": "→ Exercise has many benefits. It helps me stay healthy and reduce stress. It’s also a good way to improve my fitness.",
+                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Exercise</strong> has many benefits. It helps me <strong>stay healthy</strong> and <strong>reduce stress</strong>. It’s also a good way to <strong>improve my fitness</strong>.</div>"
                 },
                 {
                     "q": "What are the benefits of <span class='sub-hl'>reading books</span>?",
-                    "a": "→ Reading books helps us widen our knowledge and improve our vocabulary. Besides, it is also good for developing our imagination.",
-                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Reading books</strong> helps us <strong>widen our knowledge</strong> and <strong>improve our vocabulary</strong>. Besides, it is also good for <strong>developing our imagination</strong>.</div>"
+                    "a": "→ Reading books has many benefits. It helps me widen my knowledge and improve my vocabulary. It’s also a good way to relax after a busy day.",
+                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Reading books</strong> has many benefits. It helps me <strong>widen my knowledge</strong> and <strong>improve my vocabulary</strong>. It’s also a good way to <strong>relax after a busy day</strong>.</div>"
                 },
                 {
                     "q": "What are the benefits of <span class='sub-hl'>using public transport</span>?",
-                    "a": "→ Using public transport helps us save money and reduce traffic congestion. Besides, it is also good for protecting the environment.",
-                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Using public transport</strong> helps us <strong>save money</strong> and <strong>reduce traffic congestion</strong>. Besides, it is also good for <strong>protecting the environment</strong>.</div>"
+                    "a": "→ Using public transport has many benefits. It helps me save money and avoid traffic jams. It’s also a good way to protect the environment.",
+                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Using public transport</strong> has many benefits. It helps me <strong>save money</strong> and <strong>avoid traffic jams</strong>. It’s also a good way to <strong>protect the environment</strong>.</div>"
                 },
                 {
                     "q": "What are the benefits of <span class='sub-hl'>soft skills</span>?",
-                    "a": "→ Soft skills help us communicate effectively and resolve conflicts. Besides, they are also good for our career advancement.",
-                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Soft skills</strong> help us <strong>communicate effectively</strong> and <strong>resolve conflicts</strong>. Besides, they are also good for our <strong>career advancement</strong>.</div>"
+                    "a": "→ Soft skills have many benefits. They help me communicate better and solve problems easily. It’s also a good way to find a good job.",
+                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Soft skills</strong> have many benefits. They help me <strong>communicate better</strong> and <strong>solve problems easily</strong>. It’s also a good way to <strong>find a good job</strong>.</div>"
                 },
                 {
                     "q": "What are the benefits of <span class='sub-hl'>learning a foreign language</span>?",
-                    "a": "→ Learning a foreign language helps us talk with foreigners and understand new cultures. Besides, it is also good for finding better job opportunities.",
-                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Learning a foreign language</strong> helps us <strong>talk with foreigners</strong> and <strong>understand new cultures</strong>. Besides, it is also good for <strong>finding better job opportunities</strong>.</div>"
+                    "a": "→ Learning a foreign language has many benefits. It helps me talk with foreigners and understand new cultures. It’s also a good way to find better job opportunities.",
+                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Learning a foreign language</strong> has many benefits. It helps me <strong>talk with foreigners</strong> and <strong>understand new cultures</strong>. It’s also a good way to <strong>find better job opportunities</strong>.</div>"
                 },
                 {
                     "q": "What are the benefits of <span class='sub-hl'>teamwork</span>?",
-                    "a": "→ Teamwork helps us share heavy tasks and find creative solutions. Besides, it is also good for making stronger friendships.",
-                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Teamwork</strong> helps us <strong>share heavy tasks</strong> and <strong>find creative solutions</strong>. Besides, it is also good for <strong>making stronger friendships</strong>.</div>"
+                    "a": "→ Teamwork has many benefits. It helps me share hard tasks and learn from others. It’s also a good way to make new friends.",
+                    "f": "<div style='margin-bottom: 8px;'><strong>- Trả lời:</strong> → <strong>Teamwork</strong> has many benefits. It helps me <strong>share hard tasks</strong> and <strong>learn from others</strong>. It’s also a good way to <strong>make new friends</strong>.</div>"
                 }
             ],
             "exQ": "What are the benefits of <span class='sub-hl' style='font-style: italic; padding: 0.05rem 0.35rem; border-radius: 4px;'>exercise</span>?",
-            "exA": "One benefit of exercise is that it helps us stay healthy. It’s also a good way to improve our fitness and reduce stress.",
-            "exAFormatted": "<div style='margin-bottom: 8px;'><strong>- Cách 1:</strong> → One benefit of exercise is that it helps us <span class=\"sub-hl\">stay healthy</span>. It’s also a good way to <span class=\"sub-hl\">improve our fitness</span> and <span class=\"sub-hl\">reduce stress</span>.</div><div><strong>- Cách 2:</strong> → There are many benefits of exercise. First, it helps us <span class=\"sub-hl\">stay healthy</span>. Second, it allows us to <span class=\"sub-hl\">improve our fitness</span>.</div>",
+            "exA": "Exercise has many benefits. It helps me stay healthy and reduce stress. It’s also a good way to improve my fitness.",
+            "exAFormatted": "<div style='margin-bottom: 8px;'><strong>- Cách 1:</strong> → <span class=\"sub-hl\">Exercise</span> has many benefits. It helps me <span class=\"sub-hl\">stay healthy</span> and <span class=\"sub-hl\">reduce stress</span>. It’s also a good way to <span class=\"sub-hl\">improve my fitness</span>.</div><div><strong>- Cách 2:</strong> → There are many benefits of exercise. First, it helps us <span class=\"sub-hl\">stay healthy</span>. Second, it allows us to <span class=\"sub-hl\">improve our fitness</span>.</div>",
             "samples": [
                 {
-                    "label": "Cách 1 (Nêu lợi ích nối tiếp)",
-                    "text": "One benefit of exercise is that it helps us stay healthy. It’s also a good way to improve our fitness and reduce stress.",
-                    "formatted": "→ One benefit of exercise is that it helps us <span class=\"sub-hl\">stay healthy</span>. It’s also a good way to <span class=\"sub-hl\">improve our fitness</span> and <span class=\"sub-hl\">reduce stress</span>."
+                    "label": "Cách 1 (Khung chuẩn B1: have/has many benefits)",
+                    "text": "Exercise has many benefits. It helps me stay healthy and reduce stress. It’s also a good way to improve my fitness.",
+                    "formatted": "→ <span class=\"sub-hl\">Exercise</span> has many benefits. It helps me <span class=\"sub-hl\">stay healthy</span> and <span class=\"sub-hl\">reduce stress</span>. It’s also a good way to <span class=\"sub-hl\">improve my fitness</span>."
                 },
                 {
                     "label": "Cách 2 (Liệt kê First ... Second ...)",
