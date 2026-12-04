@@ -1435,11 +1435,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (overviewItem) activateTab('overview', overviewItem);
                 }
 
-                // Cập nhật trạng thái pills trong Wh-questions cho CB220 (mở đến câu 3 của WHAT)
+                // Cập nhật trạng thái pills trong Wh-questions cho CB220 (mở đến câu hỏi Where: WHAT, WHO, WHEN, WHERE)
                 const whPills = document.querySelectorAll('.w-pill');
                 whPills.forEach(pill => {
                     const text = pill.textContent.trim().toUpperCase();
-                    if (!text.startsWith('WHAT')) {
+                    if (!text.startsWith('WHAT') && !text.startsWith('WHO') && !text.startsWith('WHEN') && !text.startsWith('WHERE')) {
                         pill.classList.add('locked-pill');
                         pill.style.opacity = '0.5';
                         pill.style.cursor = 'not-allowed';
@@ -1640,7 +1640,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (state.studentClass === 'CB220') {
             const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
             if (!allowed.includes(target)) {
-                alert('🔒 Mục này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "3. What do you often do when [tình huống]?"), Bảng Lợi Ích và Bảng Hoạt Động.');
+                alert('🔒 Mục này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "Where"), Bảng Lợi Ích và Bảng Hoạt Động.');
                 return;
             }
         }
@@ -1705,7 +1705,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (state.studentClass === 'CB220') {
             const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
             if (!allowed.includes(target)) {
-                alert('🔒 Mục này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "3. What do you often do when [tình huống]?"), Bảng Lợi Ích và Bảng Hoạt Động.');
+                alert('🔒 Mục này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "Where"), Bảng Lợi Ích và Bảng Hoạt Động.');
                 return;
             }
         }
@@ -5532,8 +5532,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const whShowcase = document.getElementById('wh-showcase');
 
     window.filterWh = (cat) => {
-        if (state.studentClass === 'CB220' && cat !== 'what') {
-            alert('🔒 Nhóm câu hỏi này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được học đến câu hỏi "3. What do you often do when [tình huống – mệnh đề]?".');
+        const cb220AllowedWh = ['what', 'who', 'when', 'where'];
+        if (state.studentClass === 'CB220' && !cb220AllowedWh.includes(cat)) {
+            alert('🔒 Nhóm câu hỏi này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được học đến câu hỏi "Where" (bao gồm WHAT, WHO, WHEN và WHERE).');
             return;
         }
         document.querySelectorAll('.w-pill').forEach(p => p.classList.remove('active'));
@@ -5548,15 +5549,14 @@ document.addEventListener('DOMContentLoaded', () => {
         let list = whBank[cat] || [];
         const isCB220 = (state.studentClass === 'CB220');
         let cbNoticeHtml = '';
-        if (isCB220 && cat === 'what') {
-            list = list.slice(0, 3);
+        if (isCB220) {
             cbNoticeHtml = `
                 <div style="margin-bottom: 1.25rem; background: rgba(59, 130, 246, 0.08); border: 1.5px dashed #3b82f6; border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 0.5rem; color: #1d4ed8; font-weight: 700; font-size: 0.95rem;">
-                        <i class="fa-solid fa-circle-info"></i> Lớp CB220: Mở các câu hỏi từ 1 đến 3 (đến câu hỏi "What do you often do when [tình huống]?")
+                        <i class="fa-solid fa-circle-info"></i> Lớp CB220: Đã mở nhóm câu hỏi WHAT (6 mẫu), WHO (2 mẫu), WHEN (1 mẫu) và WHERE (1 mẫu)
                     </div>
                     <div style="font-size: 0.85rem; color: #64748b; font-weight: 500;">
-                        Các câu hỏi từ 4 đến 6 và các dạng Wh- khác sẽ được mở theo tiến độ bài học
+                        Các dạng WHY, HOW sẽ được mở theo tiến độ bài học
                     </div>
                 </div>
             `;
@@ -5691,7 +5691,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     window.spinWheel = (type) => {
         if (state.studentClass === 'CB220' && type !== 'yn' && type !== 'choice' && type !== 'wh') {
-            alert('🔒 Phần luyện tập này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "3. What do you often do when [tình huống]?"), Bảng Lợi Ích và Bảng Hoạt Động.');
+            alert('🔒 Phần luyện tập này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "Where"), Bảng Lợi Ích và Bảng Hoạt Động.');
             return;
         }
 
@@ -5702,7 +5702,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const safeWhBank = typeof whBank !== 'undefined' ? whBank : {};
             let whList = [];
             if (state.studentClass === 'CB220') {
-                whList = safeWhBank['what'] ? safeWhBank['what'].slice(0, 3) : [];
+                whList = [...(safeWhBank['what'] || []), ...(safeWhBank['who'] || []), ...(safeWhBank['when'] || []), ...(safeWhBank['where'] || [])];
             } else {
                 const whValues = Object.values(safeWhBank);
                 whList = whValues.flat ? whValues.flat() : whValues.reduce((acc, val) => acc.concat(val), []);
