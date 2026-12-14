@@ -1379,27 +1379,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 startBtn.innerHTML = 'BẮT ĐẦU HỌC NGAY';
             }
 
-            // Mở khóa toàn bộ tab nếu không phải CB220 (dành cho Giáo viên và các lớp toàn quyền, bao gồm CB219)
-            if (state.studentClass !== 'CB220') {
-                navItems.forEach(item => {
-                    item.classList.remove('locked');
-                    item.style.opacity = '';
-                    item.style.cursor = '';
-                    const link = item.querySelector('a');
-                    if (link) link.style.pointerEvents = '';
-                    const lockTag = item.querySelector('.lock-tag, .lock-icon');
-                    if (lockTag) lockTag.remove();
-                });
-                const whPills = document.querySelectorAll('.w-pill');
-                whPills.forEach(pill => {
-                    pill.style.display = '';
-                    pill.classList.remove('locked-pill');
-                    pill.style.opacity = '1';
-                    pill.style.cursor = 'pointer';
-                    const lockI = pill.querySelector('.pill-lock');
-                    if (lockI) lockI.remove();
-                });
-            }
+            // Mở khóa toàn bộ tab cho Giáo viên và các lớp toàn quyền (bao gồm CB219 và CB220)
+            navItems.forEach(item => {
+                item.classList.remove('locked');
+                item.style.opacity = '';
+                item.style.cursor = '';
+                const link = item.querySelector('a');
+                if (link) link.style.pointerEvents = '';
+                const lockTag = item.querySelector('.lock-tag, .lock-icon');
+                if (lockTag) lockTag.remove();
+            });
+            const allWhPills = document.querySelectorAll('.w-pill');
+            allWhPills.forEach(pill => {
+                pill.style.display = '';
+                pill.classList.remove('locked-pill');
+                pill.style.opacity = '1';
+                pill.style.cursor = 'pointer';
+                const lockI = pill.querySelector('.pill-lock');
+                if (lockI) lockI.remove();
+            });
 
             // Apply access control restrictions
             if (state.accessLevel === 'PARTIAL') {
@@ -1410,63 +1408,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         pill.style.display = 'none';
                     }
                 });
-            }
-
-            if (state.studentClass === 'CB220') {
-                const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
-                navItems.forEach(item => {
-                    const target = item.getAttribute('data-target');
-                    if (!allowed.includes(target)) {
-                        item.classList.add('locked');
-                        const link = item.querySelector('a');
-                        if (link && !link.querySelector('.lock-tag')) {
-                            const lockTag = document.createElement('span');
-                            lockTag.className = 'lock-tag';
-                            lockTag.innerHTML = '<i class="fa-solid fa-lock"></i>';
-                            lockTag.title = 'Chưa mở cho lớp CB220';
-                            link.appendChild(lockTag);
-                        }
-                    } else {
-                        item.classList.remove('locked');
-                        const lockTag = item.querySelector('.lock-tag');
-                        if (lockTag) lockTag.remove();
-                    }
-                });
-
-                // Ensure active tab is allowed
-                const currentActive = document.querySelector('.nav-item.active');
-                const currentTarget = currentActive ? currentActive.getAttribute('data-target') : 'overview';
-                if (!allowed.includes(currentTarget)) {
-                    const overviewItem = document.querySelector('.nav-item[data-target="overview"]');
-                    if (overviewItem) activateTab('overview', overviewItem);
-                }
-
-                // Cập nhật trạng thái pills trong Wh-questions cho CB220 (mở đến câu hỏi Where: WHAT, WHO, WHEN, WHERE)
-                const whPills = document.querySelectorAll('.w-pill');
-                whPills.forEach(pill => {
-                    const text = pill.textContent.trim().toUpperCase();
-                    if (!text.startsWith('WHAT') && !text.startsWith('WHO') && !text.startsWith('WHEN') && !text.startsWith('WHERE')) {
-                        pill.classList.add('locked-pill');
-                        pill.style.opacity = '0.5';
-                        pill.style.cursor = 'not-allowed';
-                        if (!pill.querySelector('.pill-lock')) {
-                            const lockI = document.createElement('i');
-                            lockI.className = 'fa-solid fa-lock pill-lock';
-                            lockI.style.fontSize = '0.75rem';
-                            lockI.style.marginLeft = '4px';
-                            pill.appendChild(lockI);
-                        }
-                    } else {
-                        pill.classList.remove('locked-pill');
-                        pill.style.opacity = '1';
-                        pill.style.cursor = 'pointer';
-                        const lockI = pill.querySelector('.pill-lock');
-                        if (lockI) lockI.remove();
-                    }
-                });
-
-                renderYnSlide();
-                if (typeof window.filterWh === 'function') window.filterWh('what');
             }
 
             // Restore saved progress if same student
@@ -1561,7 +1502,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 state.studentName = nameVal;
             }
             state.studentClass = formattedClass;
-            state.accessLevel = (formattedClass === 'CB220') ? 'CB220' : (partialClasses.includes(formattedClass) ? 'PARTIAL' : 'FULL');
+            state.accessLevel = partialClasses.includes(formattedClass) ? 'PARTIAL' : 'FULL';
         } else {
             loginError.textContent = 'Mã lớp không hợp lệ. Vui lòng nhập lại!';
             loginError.style.display = 'block';
@@ -1646,13 +1587,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function activateTab(target, item) {
         if (typeof stopAllActive25sTimers === 'function') stopAllActive25sTimers();
-        if (state.studentClass === 'CB220') {
-            const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
-            if (!allowed.includes(target)) {
-                alert('🔒 Mục này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "Where"), Bảng Lợi Ích và Bảng Hoạt Động.');
-                return;
-            }
-        }
 
         navItems.forEach(i => i.classList.remove('active'));
         item.classList.add('active');
@@ -1711,13 +1645,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.switchTab = function(target) {
-        if (state.studentClass === 'CB220') {
-            const allowed = ['overview', 'flower-garden', 'yes-no', 'choice', 'wh-questions', 'benefits', 'activities'];
-            if (!allowed.includes(target)) {
-                alert('🔒 Mục này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "Where"), Bảng Lợi Ích và Bảng Hoạt Động.');
-                return;
-            }
-        }
         const item = document.querySelector(`.nav-item[data-target="${target}"]`);
         if (item) activateTab(target, item);
     };
@@ -5541,11 +5468,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const whShowcase = document.getElementById('wh-showcase');
 
     window.filterWh = (cat) => {
-        const cb220AllowedWh = ['what', 'who', 'when', 'where'];
-        if (state.studentClass === 'CB220' && !cb220AllowedWh.includes(cat)) {
-            alert('🔒 Nhóm câu hỏi này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được học đến câu hỏi "Where" (bao gồm WHAT, WHO, WHEN và WHERE).');
-            return;
-        }
         document.querySelectorAll('.w-pill').forEach(p => p.classList.remove('active'));
         if (typeof window !== 'undefined' && window.event && window.event.currentTarget && window.event.currentTarget.classList) {
             window.event.currentTarget.classList.add('active');
@@ -5556,20 +5478,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof stopAllActive25sTimers === 'function') stopAllActive25sTimers();
         if (!whShowcase) return;
         let list = whBank[cat] || [];
-        const isCB220 = (state.studentClass === 'CB220');
         let cbNoticeHtml = '';
-        if (isCB220) {
-            cbNoticeHtml = `
-                <div style="margin-bottom: 1.25rem; background: rgba(59, 130, 246, 0.08); border: 1.5px dashed #3b82f6; border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
-                    <div style="display: flex; align-items: center; gap: 0.5rem; color: #1d4ed8; font-weight: 700; font-size: 0.95rem;">
-                        <i class="fa-solid fa-circle-info"></i> Lớp CB220: Đã mở nhóm câu hỏi WHAT (6 mẫu), WHO (2 mẫu), WHEN (1 mẫu) và WHERE (1 mẫu)
-                    </div>
-                    <div style="font-size: 0.85rem; color: #64748b; font-weight: 500;">
-                        Các dạng WHY, HOW sẽ được mở theo tiến độ bài học
-                    </div>
-                </div>
-            `;
-        }
         whShowcase.innerHTML = `
             ${cbNoticeHtml}
             <div class="wh-grid fade-in" style="grid-template-columns: 1fr; gap: 1.5rem;">
@@ -5699,23 +5608,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Random Practice Selector
     
     window.spinWheel = (type) => {
-        if (state.studentClass === 'CB220' && type !== 'yn' && type !== 'choice' && type !== 'wh') {
-            alert('🔒 Phần luyện tập này chưa được mở cho lớp CB220.\nHiện tại lớp CB220 được mở: Tổng quan, Yes/No, Choice, Wh-Questions (đến câu hỏi "Where"), Bảng Lợi Ích và Bảng Hoạt Động.');
-            return;
-        }
-
         let pool = [];
         let qEl, hintEl, btn;
 
         if (type === 'wh') {
             const safeWhBank = typeof whBank !== 'undefined' ? whBank : {};
-            let whList = [];
-            if (state.studentClass === 'CB220') {
-                whList = [...(safeWhBank['what'] || []), ...(safeWhBank['who'] || []), ...(safeWhBank['when'] || []), ...(safeWhBank['where'] || [])];
-            } else {
-                const whValues = Object.values(safeWhBank);
-                whList = whValues.flat ? whValues.flat() : whValues.reduce((acc, val) => acc.concat(val), []);
-            }
+            const whValues = Object.values(safeWhBank);
+            const whList = whValues.flat ? whValues.flat() : whValues.reduce((acc, val) => acc.concat(val), []);
             pool = whList;
             qEl = document.getElementById('wheel-q');
             hintEl = document.getElementById('wheel-hint');
