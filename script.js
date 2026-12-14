@@ -42,6 +42,12 @@ document.addEventListener('DOMContentLoaded', () => {
         lastSavedTime: window.state?.lastSavedTime || null
     });
 
+    window.getPart1StudentIdentity = () => ({
+        name: state.studentName || '',
+        classCode: state.studentClass || '',
+        isTeacher: String(state.studentClass || '').trim().toUpperCase() === 'GV'
+    });
+
     // DOM References
     const welcomeModal = document.getElementById('welcome-modal');
     const studentInput = document.getElementById('student-name');
@@ -1488,6 +1494,9 @@ document.addEventListener('DOMContentLoaded', () => {
             updateFavoriteTopicsUI();
             updateTopicSelectCompletedMarks();
             saveLearningProgress(true);
+            if (window.VstepPart1Grader && typeof window.VstepPart1Grader.onLoginChanged === 'function') {
+                window.VstepPart1Grader.onLoginChanged();
+            }
         } catch (err) {
             console.error('finishLogin error:', err);
             if (welcomeModal) {
@@ -55023,6 +55032,10 @@ window.openFullTopicExamModal = (topicId, topicId2 = null) => {
     const defaultSeconds = topic2 ? 180 : 90;
     window._fullExamTimer.totalTime = defaultSeconds;
     window._fullExamTimer.timeLeft = defaultSeconds;
+    window._fullExamTimer.lastBlob = null;
+    window._fullExamTimer.lastDurationSec = 0;
+    window._fullExamTimer.startedAtMs = 0;
+    window._fullExamTimer.currentContext = { topic1: topic, topic2: topic2 || null };
 
     let qListHtml = '';
     if (topic2) {
@@ -55146,11 +55159,15 @@ window.openFullTopicExamModal = (topicId, topicId2 = null) => {
                         <i class="fa-solid fa-download"></i> Tải bài thi của bạn (.webm)
                     </a>
                 </div>
+                <div id="full-exam-grader-slot"></div>
             </div>
         </div>
     `;
 
     overlay.style.display = 'flex';
+    if (window.VstepPart1Grader && typeof window.VstepPart1Grader.onModalOpened === 'function') {
+        window.VstepPart1Grader.onModalOpened(window._fullExamTimer.currentContext);
+    }
 };
 
 window.closeFullTopicExamModal = () => {
@@ -55202,6 +55219,11 @@ window.startFullTopicRecording = async (topicId, topicId2 = null) => {
 
         recorder.onstop = () => {
             const blob = new Blob(window._fullExamTimer.chunks, { type: recorder.mimeType || 'audio/webm' });
+            const elapsedSec = window._fullExamTimer.startedAtMs
+                ? Math.max(1, Math.round((Date.now() - window._fullExamTimer.startedAtMs) / 1000))
+                : Math.max(1, (window._fullExamTimer.totalTime || 90) - (window._fullExamTimer.timeLeft || 0));
+            window._fullExamTimer.lastBlob = blob;
+            window._fullExamTimer.lastDurationSec = elapsedSec;
             if (window._fullExamTimer.blobUrl) URL.revokeObjectURL(window._fullExamTimer.blobUrl);
             window._fullExamTimer.blobUrl = URL.createObjectURL(blob);
 
@@ -55251,11 +55273,21 @@ window.startFullTopicRecording = async (topicId, topicId2 = null) => {
 
             const wave = document.getElementById('full-exam-wave');
             if (wave) wave.classList.remove('active');
+
+            if (window.VstepPart1Grader && typeof window.VstepPart1Grader.onRecordingReady === 'function') {
+                window.VstepPart1Grader.onRecordingReady(blob, elapsedSec, window._fullExamTimer.currentContext);
+            }
         };
 
         playExamDoubleBeep();
         recorder.start(1000);
         window._fullExamTimer.isRecording = true;
+        window._fullExamTimer.startedAtMs = Date.now();
+        window._fullExamTimer.lastBlob = null;
+        window._fullExamTimer.lastDurationSec = 0;
+        if (window.VstepPart1Grader && typeof window.VstepPart1Grader.onRecordingReset === 'function') {
+            window.VstepPart1Grader.onRecordingReset();
+        }
 
         const badge = document.getElementById('full-exam-badge');
         if (badge) {
@@ -55352,6 +55384,12 @@ window.resetFullTopicRecording = () => {
     if (resetBtn) resetBtn.style.display = 'none';
     if (playback) playback.style.display = 'none';
     if (wave) wave.classList.remove('active');
+    window._fullExamTimer.lastBlob = null;
+    window._fullExamTimer.lastDurationSec = 0;
+    window._fullExamTimer.startedAtMs = 0;
+    if (window.VstepPart1Grader && typeof window.VstepPart1Grader.onRecordingReset === 'function') {
+        window.VstepPart1Grader.onRecordingReset();
+    }
 };
 
 // Auto-initialize topic 1 and combo selectors on load
