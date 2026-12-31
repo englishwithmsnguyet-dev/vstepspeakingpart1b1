@@ -1437,6 +1437,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.VstepPart1Grader && typeof window.VstepPart1Grader.onLoginChanged === 'function') {
                 window.VstepPart1Grader.onLoginChanged();
             }
+            if (window.VstepGrammarChecker && typeof window.VstepGrammarChecker.refreshAll === 'function') {
+                window.VstepGrammarChecker.refreshAll();
+            }
         } catch (err) {
             console.error('finishLogin error:', err);
             if (welcomeModal) {
@@ -3066,6 +3069,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 ❓ Câu hỏi: <strong>${d.exQ}</strong>
                             </div>
                             ${render25sTimerWidget('yn-ex', 'CHẾ ĐỘ ĐẾM GIỜ 25S (VÍ DỤ THỰC HÀNH)')}
+                            ${window.VstepGrammarChecker ? window.VstepGrammarChecker.renderBox({ id: 'yn-' + state.ynIndex, question: d.exQ, context: d.title, compact: true }) : ''}
                             <div style="margin-top:0.75rem;">
                                 <button class="btn-audio-sample" style="background:#8b5cf6; margin-bottom:0.5rem; cursor:pointer;" onclick="toggleSampleAnswer(this)">
                                     <i class="fa-solid fa-eye"></i> Nhấn xem câu trả lời mẫu
@@ -3370,6 +3374,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 ❓ Câu hỏi: <strong>${d.exQ}</strong>
                             </div>
                             ${render25sTimerWidget('choice-ex', 'CHẾ ĐỘ ĐẾM GIỜ 25S (VÍ DỤ THỰC HÀNH)')}
+                            ${window.VstepGrammarChecker ? window.VstepGrammarChecker.renderBox({ id: 'choice-' + o, question: d.exQ, context: d.title, compact: true }) : ''}
                             <div style="margin-top:0.75rem;">
                                 <button class="btn-audio-sample" style="background:#8b5cf6; margin-bottom:0.5rem; cursor:pointer;" onclick="toggleSampleAnswer(this)">
                                     <i class="fa-solid fa-eye"></i> Nhấn xem câu trả lời mẫu
@@ -5509,6 +5514,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                         ❓ Câu hỏi: <strong>${item.exQ}</strong>
                                     </div>
                                     ${render25sTimerWidget('wh-ex-' + cat + '-' + idx, 'CHẾ ĐỘ ĐẾM GIỜ 25S (VÍ DỤ THỰC HÀNH)')}
+                                    ${window.VstepGrammarChecker ? window.VstepGrammarChecker.renderBox({ id: 'wh-' + cat + '-' + idx, question: item.exQ, context: item.title, compact: true }) : ''}
                                     <div style="margin-top:0.75rem;">
                                         <button class="btn-audio-sample" style="background:#8b5cf6; margin-bottom:0.5rem; cursor:pointer;" onclick="toggleSampleAnswer(this)">
                                             <i class="fa-solid fa-eye"></i> Nhấn xem câu trả lời mẫu
@@ -5718,6 +5724,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         hintEl.classList.remove('hidden');
                     }
                     speakText((final.exQ || final.title || '').replace(/<[^>]*>/g, ''));
+                    if (window.VstepGrammarChecker && typeof window.VstepGrammarChecker.mountWheel === 'function') {
+                        window.VstepGrammarChecker.mountWheel(hintEl, type, final.exQ || final.title || '');
+                    }
                     
                     const recordBox = document.getElementById('record-box-' + type);
                     if (recordBox) {
@@ -54334,6 +54343,9 @@ function buildTopicQuestionCardHtml(q, qNum, topicId, curState) {
                     </div>
                 </div>
             </div>
+
+            <!-- 3.5 NHẬP ĐÁP ÁN CỦA BẠN ĐỂ KIỂM TRA NGỮ PHÁP -->
+            ${window.VstepGrammarChecker ? window.VstepGrammarChecker.renderBox({ id: 'topic-' + topicId + '-q-' + qNum, question: q.question, context: q.qType || '' }) : ''}
 
             <!-- 4. GỢI Ý ĐÁP ÁN MẪU THAM KHẢO -->
             <div class="topic-section-box" style="border: 1.5px solid rgba(139, 92, 246, 0.4); box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.08); border-radius: 14px; overflow: hidden; margin-bottom: 1.25rem;">
